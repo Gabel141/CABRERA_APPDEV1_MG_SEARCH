@@ -1,0 +1,37 @@
+<div class="search-bar">
+
+<div style="padding-bottom: 2%">
+    <div class="row row-cols-3" style="margin: 0%">
+        <div class="col-3"></div>
+        <div class="col-6">
+
+            <input [(ngModel)]="searchTerm" (input)="addFilter()" placeholder="Search..." style="width: 100%">
+            
+            <div *ngIf="searchTerm.length > 0">
+
+                    <table  class="table table-hover">
+        
+                            <tr *ngFor = "let page of filteredItems">
+                                <td>
+                                    <a [href]="page.link">
+                                        <h2>{{page.name}}</h2><br>
+                                        {{page.desc}} <br>
+                                        {{page.link}}
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+
+            </div>
+
+            <div *ngIf="filteredItems.length === 0">
+                <h2>No results found...</h2>
+
+            </div>
+
+        </div>
+        <div class="col-3"></div>
+    </div>
+</div>
+
+</div>
